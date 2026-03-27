@@ -1,0 +1,73 @@
+{
+  "frames": {
+    "enemy_ship": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 845,
+        "h": 615
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 845,
+        "h": 615
+      },
+      "sourceSize": {
+        "w": 845,
+        "h": 615
+      }
+    },
+    "background_space": {
+      "frame": {
+        "x": 0,
+        "y": 615,
+        "w": 1280,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "sourceSize": {
+        "w": 1280,
+        "h": 720
+      }
+    },
+    "player_ship": {
+      "frame": {
+        "x": 0,
+        "y": 1335,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      }
+    }
+  },
+  "meta": {
+    "image": "atlas.png",
+    "format": "RGBA",
+    "size": {
+      "w": 1024,
+      "h": 1399
+    },
+    "scale": "1"
+  }
+}

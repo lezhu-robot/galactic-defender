@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>game_1774625243</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #1a1a2e;
+            touch-action: none;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        #game-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+            max-width: 100vw;
+            max-height: 100vh;
+            max-height: 100dvh;
+        }
+        canvas {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            max-height: 100dvh;
+        }
+        @media (max-width: 820px) {
+            #game-container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
+    <!-- ZzFX 极简音效合成库 -->
+    <script src="https://kauesarmiento.github.io/zzfx/zzfx.js"></script>
+    <script type="module" src="main.js"></script>
+    <script>
+        // 🚀 黑科技 2: LiveSync 无界流热更监视器 ( Companion Pinging )
+        // 手机端扫码后，会自动探测 game.js 的更新并静默热重载
+        let lastMod = null;
+        setInterval(() => {
+            fetch('main.js', { method: 'HEAD', cache: 'no-store' })
+                .then(res => {
+                    const date = res.headers.get('last-modified');
+                    if (lastMod && date && date !== lastMod) window.location.reload();
+                    lastMod = date;
+                }).catch(() => {});
+        }, 2000);
+
+        // 🚀 黑科技 4: Inspect Spotlight 降维查视锚点
+        // 按住 Alt 键点击画面任何地方，将坐标/对象穿透传给父级 AI 聊天框
+        document.addEventListener('pointerdown', (e) => {
+            if (e.altKey || e.metaKey) {
+                // 获取相对游戏画布的比例与坐标
+                window.parent.postMessage({ 
+                    type: 'INSPECT', 
+                    x: e.offsetX, 
+                    y: e.offsetY 
+                }, '*');
+                
+                // 绘制一个暂时的炫酷视觉红圈 (Visual Feedback)
+                const splash = document.createElement('div');
+                splash.style.cssText = `position:fixed; left:${e.clientX-20}px; top:${e.clientY-20}px; width:40px; height:40px; border:2px solid #06b6d4; border-radius:50%; pointer-events:none; transition:all 0.5s; z-index:9999;`;
+                document.body.appendChild(splash);
+                setTimeout(() => { splash.style.transform='scale(2)'; splash.style.opacity='0'; }, 10);
+                setTimeout(() => splash.remove(), 500);
+            }
+        });
+    </script>
+</body>
+</html>

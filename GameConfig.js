@@ -1,0 +1,15 @@
+export const PLAYER_SPEED = 350;
+export const BULLET_SPEED = -600;
+export const ENEMY_SPEED_MIN = 80;
+export const ENEMY_SPEED_MAX = 200;
+export const ENEMY_BULLET_SPEED = 300;
+export const PLAYER_MAX_HP = 5;
+export const FIRE_RATE = 180;
+export const ENEMY_SPAWN_INITIAL = 1500;
+export const ENEMY_SPAWN_MIN = 400;
+export const ENEMY_FIRE_RATE = 2000;
+export const SCORE_PER_KILL = 100;
+export const DIFFICULTY_INTERVAL = 10000;
+export const STAR_COUNT = 120;
+export const PARALLAX_SPEED_SLOW = 0.3;
+export const PARALLAX_SPEED_FAST = 0.8;
